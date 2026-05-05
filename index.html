@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.9)),
+                url('https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?q=80&w=1600') no-repeat center/cover;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero img {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+.date {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* COUNTDOWN */
+.countdown {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.box {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    min-width: 70px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.box h2 {
+    font-size: 1.5rem;
+}
+
+.box span {
+    font-size: 0.8rem;
+}
+
+/* DETAILS */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* RSVP BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background: #b76e79;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #8c4f57;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .hero img {
+        width: 200px;
+    }
+
+    .countdown {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="couple.jpg" alt="Couple">
+
+    <h1>Abhiram & Partner</h1>
+    <div class="date">August 30, 2026</div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown">
+        <div class="box"><h2 id="days"></h2><span>Days</span></div>
+        <div class="box"><h2 id="hours"></h2><span>Hours</span></div>
+        <div class="box"><h2 id="minutes"></h2><span>Minutes</span></div>
+        <div class="box"><h2 id="seconds"></h2><span>Seconds</span></div>
+    </div>
+</section>
+
+<!-- DETAILS -->
+<section class="section">
+    <div class="card">
+        <h2>Wedding Details</h2>
+        <p style="margin-top:10px;">
+            We invite you to celebrate our special day with us.
+        </p>
+
+        <p style="margin-top:15px;">
+            📍 Venue: Your Venue Name <br>
+            🕔 Time: 5:30 PM onwards
+        </p>
+
+        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=I%20will%20be%20attending%20your%20wedding!" target="_blank">
+            RSVP on WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="section">
+    <h2>Location</h2>
+    <iframe 
+        src="https://www.google.com/maps?q=kochi&output=embed"
+        width="100%" height="300" style="border:0; border-radius:15px; margin-top:20px;">
+    </iframe>
+</section>
+
+<script>
+const weddingDate = new Date("Aug 30, 2026 17:30:00").getTime();
+
+const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById("minutes").innerText = Math.floor((diff / 1000 / 60) % 60);
+    document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
+});
+</script>
+
+</body>
+</html>
